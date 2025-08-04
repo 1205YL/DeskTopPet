@@ -1,0 +1,50 @@
+{
+  "name": "MySQL到Oracle类型转换规则",
+  "description": "将MySQL数据类型转换为Oracle对应类型",
+  "database_source": "mysql",
+  "database_target": "oracle",
+  "mappings": [
+    {
+      "source_pattern": "INT(?:\\(\\d+\\))?",
+      "target_type": "NUMBER(10)",
+      "description": "MySQL INT -> Oracle NUMBER",
+      "examples": ["INT", "INT(11)"]
+    },
+    {
+      "source_pattern": "BIGINT(?:\\(\\d+\\))?",
+      "target_type": "NUMBER(19)",
+      "description": "MySQL BIGINT -> Oracle NUMBER",
+      "examples": ["BIGINT", "BIGINT(20)"]
+    },
+    {
+      "source_pattern": "VARCHAR\\((\\d+)\\)",
+      "target_type": "VARCHAR2(\\1)",
+      "description": "MySQL VARCHAR -> Oracle VARCHAR2",
+      "examples": ["VARCHAR(255)"]
+    },
+    {
+      "source_pattern": "TEXT",
+      "target_type": "CLOB",
+      "description": "MySQL TEXT -> Oracle CLOB",
+      "examples": ["TEXT"]
+    },
+    {
+      "source_pattern": "DATETIME",
+      "target_type": "TIMESTAMP",
+      "description": "MySQL DATETIME -> Oracle TIMESTAMP",
+      "examples": ["DATETIME"]
+    },
+    {
+      "source_pattern": "TINYINT\\(1\\)",
+      "target_type": "NUMBER(1)",
+      "description": "MySQL TINYINT(1) -> Oracle NUMBER(1)",
+      "examples": ["TINYINT(1)"]
+    },
+    {
+      "source_pattern": "DECIMAL\\((\\d+),(\\d+)\\)",
+      "target_type": "NUMBER(\\1,\\2)",
+      "description": "MySQL DECIMAL -> Oracle NUMBER",
+      "examples": ["DECIMAL(10,2)"]
+    }
+  ]
+}
