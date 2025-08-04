@@ -1,0 +1,39 @@
+{
+  "name": "示例系统字段模板",
+  "created_at": "2024-01-01T00:00:00",
+  "description": "包含常用系统字段的示例模板",
+  "fields": [
+    {
+      "name": "id",
+      "data_type": "BIGINT AUTO_INCREMENT",
+      "nullable": false,
+      "default_value": null,
+      "comment": "主键ID",
+      "position": "start"
+    },
+    {
+      "name": "created_at",
+      "data_type": "TIMESTAMP",
+      "nullable": false,
+      "default_value": "CURRENT_TIMESTAMP",
+      "comment": "创建时间",
+      "position": "end"
+    },
+    {
+      "name": "updated_at",
+      "data_type": "TIMESTAMP",
+      "nullable": false,
+      "default_value": "CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP",
+      "comment": "更新时间",
+      "position": "end"
+    },
+    {
+      "name": "is_deleted",
+      "data_type": "TINYINT",
+      "nullable": false,
+      "default_value": "0",
+      "comment": "是否删除(0:否,1:是)",
+      "position": "end"
+    }
+  ]
+}
